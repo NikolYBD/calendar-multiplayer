@@ -15,7 +15,7 @@ on_day_click = None
 
 
 # Создание элементов календаря
-def setup_calendar(root, click_function):
+def setup_calendar(root, click_function, own_schedule_function=None):  # own_schedule_function - связь кнопки между файлами
     global month_label, days_frame, on_day_click
 
     on_day_click = click_function
@@ -76,6 +76,18 @@ def setup_calendar(root, click_function):
 
     for row in range(7):
         days_frame.grid_rowconfigure(row, weight=1, uniform="days")
+
+    # доп от Николая: кнопка просмотра своего расписания
+    if own_schedule_function is not None:
+        tk.Button(
+            root,
+            text="Моё расписание",
+            command=own_schedule_function,
+            font=("Arial", 11, "bold"),
+            bg="#d5dfed",
+            fg="#263b59",
+            relief="flat"
+        ).grid(row=3, column=0, columnspan=5, sticky="w", padx=10, pady=8)
 
     draw_calendar()
 
